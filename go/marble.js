@@ -179,6 +179,13 @@ export function createMarbleGame(advance){
   const status=document.querySelector('#marble-status'),counter=document.querySelector('#marble-shots');
   let station=0,shots=0,phase='ready',pressed=null,start=0,last=0,arrival=0,hitX=0;
   const levelLabel=document.querySelector('#marble-level');
+  const picker=document.querySelector('#marble-picker');
+  levels.forEach((level,index)=>picker.add(new Option(level.name,String(index))));
+  picker.addEventListener('change',()=>{
+    shots=0;counter.textContent='00';
+    loadLevel(Number(picker.value));
+    board.focus({preventScroll:true});
+  });
   let levelIndex=0,track=makeTrack(levels[0]),clock=0;
   let x,y,vx,vy;
   const trail=[];
@@ -189,7 +196,7 @@ export function createMarbleGame(advance){
     rest();
     status.textContent=['Land on each rail, then enter the door.','Catch the tilting beams.',
       'Time your jump with the pistons.','Cross the levers and lifts.'][index];
-    document.querySelector('#marble-name').textContent=levels[index].name;
+    picker.value=String(index);
   }
   function rest(){
     trail.length=0;lastTrail=0;impactAt=-Infinity;

@@ -350,3 +350,5 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 #cant-study canvas[hidden]{display:none}
 
 [data-scene="cant"] #word-title{transform:scale(calc(var(--title-scale,1) * .7))}
+
+#marble-picker{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:5px;padding:3px 4px;cursor:pointer;margin-bottom:4px}
