@@ -336,7 +336,7 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 #where-study[data-started="false"] button{visibility:hidden}
 #where-study output{bottom:var(--scene-top);left:var(--scene-inset);pointer-events:none}
 
-#word-page[data-scene="cant"]{background:#191546;color:#ffddf2}
+#word-page[data-scene="cant"]{background:#191918;color:#fff8e7}
 [data-scene="cant"] #detail-study,#cant-study[hidden]{display:none}
 [data-scene="cant"] #back-to-reel{z-index:2}
 [data-scene="cant"] #page-door{top:auto;bottom:var(--scene-top);transform:none}
@@ -345,3 +345,8 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 .cant-ball{position:absolute;left:0;top:0;padding:0;border:0;border-radius:50%;background:transparent;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 .cant-ball:focus-visible{outline:2px dashed #fff;outline-offset:3px}
 #cant-study.pulling,#cant-study.pulling .cant-ball{cursor:grabbing}
+
+#cant-study{isolation:isolate}
+#cant-study canvas[hidden]{display:none}
+
+[data-scene="cant"] #word-title{transform:scale(calc(var(--title-scale,1) * .7))}

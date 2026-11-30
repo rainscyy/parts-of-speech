@@ -1,21 +1,18 @@
 // Positions and radii share one coordinate system on the reel and the full page.
 const R = 27;
 const TAU = Math.PI * 2;
-const paper = '#191546';
-const palette = [
-  ['#ffbeee', '#e88bd5', '#b757a5'],
-  ['#fcffbf', '#f9ea49', '#e4bf40'],
-  ['#bcffe2', '#6ae554', '#41ad76'],
-  ['#afcaff', '#688aff', '#3654cc'],
-  ['#ffaca6', '#ff694d', '#d64254'],
-];
+const paper = '#191918';
+const palette = ['#1555fc','#17c9a8','#ff5d37','#ffe352','#91e2f4','#fff6dd'];
 const layout = [
   [-63,-73,3], [5,-87,0], [43,-34,1], [92,5,4], [61,68,0],
   [-6,79,2], [-71,49,1], [-108,-9,2], [-31,-12,4], [10,25,3],
 ];
 
 function newBalls() {
-  return layout.map(([x,y,color]) => ({x,y,hx:x,hy:y,vx:0,vy:0,color}));
+  return layout.map(([x,y],i) => {
+    const restZ=6+4*Math.sin(i*2);
+    return {x,y,hx:x,hy:y,vx:0,vy:0,z:restZ,restZ,vz:0,letter:i%2?'O':'G',color:i%6};
+  });
 }
 
 function outline(balls) {
@@ -59,18 +56,17 @@ function drawBag(ctx, balls, tension) {
   const right = Math.max(...hull.map(p=>p.x))+R, bottom = Math.max(...hull.map(p=>p.y))+R;
   ctx.save();
   ctx.lineJoin='round';
-  const tint=ctx.createLinearGradient(left,top,right,bottom);
-  tint.addColorStop(0,'rgba(191,200,255,.49)');
-  tint.addColorStop(.43,'rgba(142,126,249,.31)');
-  tint.addColorStop(1,'rgba(225,147,226,.44)');
-  ctx.fillStyle=tint;
-  ctx.fill(skin);
-  for (const ball of balls) {
-    const [light,base,shade]=palette[ball.color];
-    const paint=ctx.createRadialGradient(ball.x-R*.36,ball.y-R*.48,1,ball.x,ball.y,R);
-    paint.addColorStop(0,light);paint.addColorStop(.62,base);paint.addColorStop(1,shade);
-    ctx.beginPath();ctx.arc(ball.x,ball.y,R,0,TAU);
-    ctx.fillStyle=paint;ctx.fill();
+  ctx.fillStyle='rgba(237,240,239,.065)';ctx.fill(skin);
+  for(const [i,b] of balls.entries()){
+    ctx.save();ctx.translate(b.x,b.y);ctx.rotate(.24*Math.sin(i*3.73));
+    ctx.font='700 68px "Host Grotesk",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='#080812';ctx.fillText(b.letter,7,10);
+    ctx.fillStyle=palette[(b.color+3)%6];
+    for(let d=6;d>0;d-=1)ctx.fillText(b.letter,d*.64,d);
+    const fill=ctx.createLinearGradient(-10,-25,11,25);
+    fill.addColorStop(0,palette[b.color]);fill.addColorStop(.61,palette[b.color]);
+    fill.addColorStop(.615,palette[(b.color+1)%6]);fill.addColorStop(1,palette[(b.color+1)%6]);
+    ctx.fillStyle=fill;ctx.fillText(b.letter,0,0);ctx.restore();
   }
   // Broad reflections sit across the entire skin; a tighter highlight turns
   // around the rounded shoulders and narrows as the sheet is pulled taut.
@@ -134,6 +130,10 @@ function advance(balls, held, target, dt, reduced) {
     b.vx+=((x-b.x)*stiffness-b.vx*damping)*dt;
     b.vy+=((y-b.y)*stiffness-b.vy*damping)*dt;
     b.x+=b.vx*dt;b.y+=b.vy*dt;
+    const pull=selected?Math.hypot(target.x-b.hx,target.y-b.hy):0;
+    const lift=selected?89*(1-Math.exp(-pull/65)):Math.min(11,Math.hypot(driftX,driftY)*.4);
+    b.vz+=((b.restZ+lift-b.z)*stiffness-b.vz*damping)*dt;
+    b.z+=b.vz*dt;
   }
   for (let i=0;i<balls.length;i++) for (let j=i+1;j<balls.length;j++) {
     const a=balls[i], b=balls[j], dx=b.x-a.x, dy=b.y-a.y;
@@ -153,13 +153,26 @@ function advance(balls, held, target, dt, reduced) {
 
 export function createCant(panel) {
   const canvas=panel.querySelector('canvas'), ctx=canvas.getContext('2d');
+  let volume=null, loading=false;
+  function loadVolume(){
+    if(loading)return;
+    loading=true;
+    import('./cant-volume.js').then(({createVolume})=>{
+      const surface=document.createElement('canvas');
+      surface.setAttribute('aria-hidden','true');
+      volume=createVolume(surface);
+      if(volume){
+        canvas.after(surface);canvas.hidden=true;panel.dataset.renderer='perspective';
+      }
+    }).catch(()=>{panel.dataset.renderer='canvas';});
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let balls=newBalls(), drag=null, lastTime=0;
   let scale=1, cx=0, cy=0;
   const handles=balls.map((_,i)=>{
     const button=document.createElement('button');
     button.type='button';button.className='cant-ball';
-    button.setAttribute('aria-label','Pull ball '+(i+1));
+    button.setAttribute('aria-label','Pull '+balls[i].letter+' '+(Math.floor(i/2)+1));
     button.setAttribute('aria-describedby','cant-help');
     panel.append(button);
     button.addEventListener('pointerdown',e=>{
@@ -195,7 +208,7 @@ export function createCant(panel) {
   function frame(now) {
     const w=panel.clientWidth,h=panel.clientHeight,dpr=Math.min(devicePixelRatio||1,2.5);
     if (!w||!h) return;
-    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    if(!volume && (canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr))){
       canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
     }
     scale=Math.min(w/435,h/385,2.35);cx=w*.5;cy=h*.53;
@@ -214,19 +227,25 @@ export function createCant(panel) {
     lastTime=now;
     const steps=Math.max(1,Math.ceil(dt*120));
     for(let step=0;step<steps;step++) advance(balls,held,target,dt/steps,reduced.matches);
+    if(volume)volume.draw(balls,w,h,Math.min(dpr,1.65));
+    else {
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
     ctx.translate(cx,cy);ctx.scale(scale,scale);
     const tension=Math.min(1,Math.max(...balls.map(b=>Math.hypot(b.x-b.hx,b.y-b.hy)))/145);
-    drawBag(ctx,balls,tension);
+    const projected=balls.map(b=>({...b,x:b.x-.32*(b.z-b.restZ),y:b.y-.18*(b.z-b.restZ)}));
+    drawBag(ctx,projected,tension);
+    balls.forEach((b,i)=>{b.sx=cx+projected[i].x*scale;b.sy=cy+projected[i].y*scale;b.size=2*R*scale;b.depth=-b.z;});
+    }
     balls.forEach((b,i)=>{
-      const node=handles[i],size=R*scale*2;
+      const node=handles[i],size=b.size;
+      node.style.zIndex=String(Math.round((1-b.depth)*10000));
       node.style.width=node.style.height=size+'px';
-      node.style.transform='translate('+(cx+(b.x-R)*scale)+'px,'+(cy+(b.y-R)*scale)+'px)';
+      node.style.transform='translate('+(b.sx-size/2)+'px,'+(b.sy-size/2)+'px)';
     });
   }
   function show(active) {
     release();panel.hidden=!active;
-    if(active){balls=newBalls();lastTime=performance.now();frame(lastTime);}
+    if(active){loadVolume();balls=newBalls();lastTime=performance.now();frame(lastTime);}
   }
   return {frame,show};
 }
