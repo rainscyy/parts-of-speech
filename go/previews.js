@@ -1,3 +1,4 @@
+import {drawSwimPreview} from './swim.js';
 import {drawGoingPreview} from './going.js';
 import {drawSyncPreview} from './sync.js';
 import {drawThroughPreview} from './through.js';
@@ -47,17 +48,7 @@ export function drawStudy(canvas, word, time, pointer) {
         ctx.save();ctx.translate(x,y);ctx.rotate(time*.4+i*.48);ctx.fillStyle=[pink,blue,green,ink][i%4];
         ctx.fillRect(-i*24,-i*22,i*48,i*44);ctx.restore();
       }break;
-    case 'swimming':
-      fill('#bfe8ff');
-      for(let i=0;i<18;i++){
-        ctx.beginPath();
-        for(let k=-4;k<326;k+=4){
-          const cy=i*28+13*Math.sin(k/37+time*1.6+i*.44)+20*Math.exp(-Math.hypot(k-x,i*28-y)/68);
-          if(k===-4)ctx.moveTo(k,cy);else ctx.lineTo(k,cy);
-        }
-        ctx.strokeStyle=blue;ctx.lineWidth=3;ctx.stroke();
-      }
-      ring(x,y,16,'white',7);break;
+    case 'swimming':drawSwimPreview(ctx,time);break;
     case 'on':
       fill('#edb8df');
       for(let i=0;i<18;i++){

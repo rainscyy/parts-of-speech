@@ -1,3 +1,4 @@
+import {createSwim} from './swim.js';
 import {renderDoorLink} from './door.js';
 import {createGoing} from './going.js';
 import {createSync} from './sync.js';
@@ -384,6 +385,7 @@ function tick(now){
   if(pageIndex!==-1){
     if(WORDS[pageIndex].id==='play')marbles.frame(now);
     else if(WORDS[pageIndex].id==='under-control')sync.frame(now);
+    else if(WORDS[pageIndex].id==='swimming')swim.frame(now);
     else if(WORDS[pageIndex].id==='through')through.frame(now);
     else if(WORDS[pageIndex].id==='prompt')promptStudy.frame(now);
     else if(WORDS[pageIndex].id!=='going')drawStudy(detailCanvas,WORDS[pageIndex],reduced.matches?0:now/1000,detailPointer);
@@ -417,13 +419,14 @@ const backLink=document.querySelector('#back-to-reel');
 const detailCanvas=document.querySelector('#detail-study');
 const door=document.querySelector('#page-door');
 const marbles=createMarbleGame(()=>{location.hash=door.hash;});
+const swim=createSwim(document.querySelector('#swim-water'));
 const going=createGoing();
 const sync=createSync();
 const promptStudy=createPrompt();
 const through=createThrough(()=>{location.hash=door.hash;});
 let detailPointer=null;
 wordPage.addEventListener('pointermove',event=>{
-  if(['play','going','under-control','through','prompt'].includes(WORDS[pageIndex]?.id))return;
+  if(['play','going','under-control','through','prompt','swimming'].includes(WORDS[pageIndex]?.id))return;
   const rect=detailCanvas.getBoundingClientRect();
   detailPointer={x:Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width)),y:Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height))};
 });
@@ -439,6 +442,9 @@ function showRoute(fromLanding=false){
   marbles.show(playing);
   landing.hidden=index!==-1;
   wordPage.hidden=index===-1;
+  const swimming=WORDS[index]?.id==='swimming';
+  wordPage.classList.toggle('drawing-swim',swimming);
+  swim.show(swimming);
   const drawing=WORDS[index]?.id==='going';
   wordPage.classList.toggle('drawing-going',drawing);
   going.show(drawing);

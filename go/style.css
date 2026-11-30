@@ -310,3 +310,9 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
  .prompt-vector{font-size:9px;margin-top:3px}.prompt-fan-wrap{align-self:center}.prompt-transport{gap:9px}.prompt-transport button{font-size:10px}.prompt-position{font-size:8px}
  .prompt-note{font-size:9px}.prompt-credit{font-size:8px}.drawing-prompt #page-door{right:0;top:48%;transform:scale(.65)}
 }
+
+#word-page.drawing-swim{background:#fafaf4;color:#245aab;color-scheme:light}
+.drawing-swim #detail-study,.drawing-swim .scene-heading{display:none}
+.drawing-swim #back-to-reel{z-index:2}
+#swim-water{position:absolute;top:calc(var(--scene-top) + 24px);left:0;width:100%;height:calc(100% - var(--scene-top) - 24px);touch-action:none;cursor:none}
+#swim-water:focus-visible{outline:2px solid #245aab;outline-offset:-2px}
