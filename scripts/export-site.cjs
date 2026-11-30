@@ -4,7 +4,7 @@ const root = path.resolve(__dirname, '..');
 const out = path.join(root, '_site');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
-for (const name of ['index.html', 'manifest.json', 'covers', 'thumbnails', 'assets']) {
+for (const name of ['index.html', 'manifest.json', 'covers', 'thumbnails', 'assets', 'go']) {
   fs.cpSync(path.join(root, name), path.join(out, name), { recursive: true });
 }
 for (const study of JSON.parse(fs.readFileSync(path.join(root, 'manifest.json'), 'utf8'))) {

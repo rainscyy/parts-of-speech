@@ -1,0 +1,51 @@
+@font-face {
+  font-family: 'Edu AU VIC WA NT Arrows';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(./z7N7dQTteSlUDJZJAmUB9MuVbLPBjsrTFZLUbdjnSmlATbEWXt5t38zhTQ.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Frijole';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./uU9PCBUR8oakM2BQ7xM.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Galada';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./H4cmBXyGmcjXlUX-8g.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Grandiflora One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./0ybmGD0g27bCk_5MGWZcKWhxwnUU_Q.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(./co3UmWBnlCJ3U42vbbfdwMjzqHAXOdFzqU5PuQDJzhY.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Rubik Glitch';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./qkBSXv8b_srFRYQVYrDKh9ZvmA.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Sankofa Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(./Ktk1ALSRd4LucUDghJ2rTqXOoh33Fw.ttf) format('truetype');
+}
+
+@font-face{font-family:"Imperial Script";font-style:normal;font-weight:400;font-display:swap;src:url("./ImperialScript-Regular.ttf") format("truetype")}

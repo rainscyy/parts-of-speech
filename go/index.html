@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="GO — an exploration of motion, direction, and changing states.">
+  <title>GO</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='white' stroke-width='9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=imperial-script">
+  <link rel="stylesheet" href="./style.css?v=mono-home">
+</head>
+<body>
+  <main id="landing" aria-label="GO — choose a state of motion" data-mode="color">
+    <h1 class="sr-only">GO</h1>
+    <div id="menu-panel"><div id="stage">
+      <div id="prefix" aria-hidden="true"></div>
+      <nav id="reel" aria-label="States of GO"></nav>
+    </div></div>
+    <aside id="preview-panel" aria-hidden="true"><canvas id="glass-reel"></canvas></aside>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <main id="word-page" hidden>
+    <a id="back-to-reel" href="#" aria-label="Back to GO">← G<span class="go-origin">O</span></a>
+    <canvas id="detail-study" width="640" height="856" aria-hidden="true"></canvas>
+    <header class="scene-heading"><h1 id="word-title"></h1></header>
+    <section id="going-study" hidden aria-labelledby="word-title">
+      <canvas aria-label="Gesture drawing surface" aria-describedby="going-help"></canvas>
+      <span class="going-o" aria-hidden="true"></span>
+      <div class="going-tools">
+        <button type="button" class="going-sound" aria-pressed="false">Sound off</button>
+        <button type="button" class="going-clear">Clear</button>
+      </div>
+      <footer class="going-footer">
+        <p id="going-help">Move straight for arrows. Circle for rings. Pause for dashes. Shake for hatching.<br>Drag for a ribbon. Click for a spark.</p>
+        <output aria-label="Current mark"></output>
+      </footer>
+    </section>
+    <section id="prompt-study" hidden aria-label="GO /PROMPT — steer the next words">
+      <canvas class="prompt-field" aria-hidden="true"></canvas>
+      <header class="prompt-heading"><span>GO /PROMPT</span><span>Interactive simulation · no live LLM</span></header>
+      <div class="prompt-workspace">
+        <svg class="prompt-trace" aria-hidden="true"><path/></svg>
+        <div class="prompt-topline"><span class="prompt-stage" role="status"></span><label>PATH <select aria-label="Choose an earlier branch"><option>01</option></select></label></div>
+        <form class="prompt-instruction"><label class="sr-only" for="prompt-instruction">Give the character field an instruction</label><textarea id="prompt-instruction" rows="1" maxlength="400" spellcheck="false" placeholder="Where should the words go?">Find a quieter way through the noise.</textarea><button type="submit">GO ↗</button></form>
+        <div class="prompt-page" tabindex="0" aria-label="Generated text. Select a phrase or click a word to lock it.">
+          <div class="prompt-gutter" aria-hidden="true"></div>
+          <div class="prompt-body"><p class="prompt-empty">A sentence can go more than one way.<br><span>Start it. Catch a word. Steer what comes next.</span></p><div class="prompt-result" aria-label="Composed output"></div><span class="prompt-caret" aria-hidden="true">O</span></div>
+        </div>
+        <div class="prompt-lockbar"><span>FOCUS</span><button type="button" class="prompt-lock" aria-label="Clear locked phrase">Click a word in the text to hold it.</button></div>
+        <div class="prompt-controller">
+          <div class="prompt-dimensions" role="group" aria-label="Choose what to steer">
+            <button type="button" data-dimension="tone" aria-pressed="true">tone <output>sober</output></button>
+            <button type="button" data-dimension="pace" aria-pressed="false">pace <output>steady</output></button>
+            <button type="button" data-dimension="surprise" aria-pressed="false">surprise <output>familiar</output></button>
+          </div>
+          <div class="prompt-fan-wrap">
+            <svg class="prompt-fan" viewBox="0 0 400 178" role="group" aria-label="Steering fan: angle chooses a quality, distance sets its strength">
+              <path class="fan-guide" d="M 67 62 A 140 140 0 0 0 333 62 M 110 48 A 95 95 0 0 0 290 48 M 152 34 A 50 50 0 0 0 248 34"/>
+              <path class="fan-axis" d="M200 0V165 M45 18H355"/>
+              <path class="fan-link"/><circle class="fan-origin" cx="200" cy="18" r="4"/>
+              <path class="fan-active"/><circle class="fan-knob" r="7"/>
+              <g class="fan-labels"></g>
+            </svg>
+            <output class="prompt-vector"></output>
+          </div>
+          <div class="prompt-fine-controls"><label>QUALITY <input type="range" class="prompt-quality" min="0" max="100" value="34" aria-label="Steering quality"></label><label>STRENGTH <input type="range" class="prompt-strength" min="0" max="100" value="75" aria-label="Steering strength"></label></div>
+        </div>
+        <div class="prompt-transport"><button type="button" data-action="pause">Pause</button><button type="button" data-action="back">↶ Back</button><input class="prompt-timeline" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind the generated path"><output class="prompt-position"></output></div>
+        <p class="prompt-note">Drag the O: angle = quality, distance = strength. Rewind to try another future.</p>
+        <p class="prompt-credit">Local text composition · interaction reference: <a href="https://github.com/chuanqisun/spaceship" target="_blank" rel="noreferrer">Spaceship IDE / Chuanqi Sun</a></p>
+      </div>
+    </section>
+    <section id="through-study" hidden aria-label="GO THROUGH">
+      <div class="through-top"><span>GO THROUGH</span><button type="button">Restart ↻</button></div>
+      <canvas tabindex="0" role="application" aria-label="Move the white nucleus through soft cells to the bottom right door. Use the pointer, touch, or arrow keys." aria-describedby="through-help"></canvas>
+      <footer><output id="through-help" role="status">Move to squeeze. Find a way through.</output><span>Soft yields. Dark resists.</span></footer>
+    </section>
+    <section id="sync-study" hidden tabindex="0" aria-label="Gooo under control. Click a row, then drag or scroll to move it. Arrow keys also work.">
+      <p>Click letters to change one row. Click outside to change all.<br>Drag or scroll to bend in that direction.</p>
+      <output aria-label="Selected row and displacement"></output>
+    </section>
+    <section id="marble-game" hidden aria-labelledby="word-title">
+      <header class="marble-header">
+        <div class="marble-count"><span id="marble-name">Launch</span><output aria-label="Level" id="marble-level">1 / 4</output></div>
+        <div class="marble-count"><span>Shots</span><output id="marble-shots">00</output></div>
+      </header>
+      <canvas id="marble-board" tabindex="0" role="button" aria-label="Launch the marble" aria-describedby="marble-help"></canvas>
+      <footer class="marble-footer">
+        <div><p id="marble-status" role="status">Jump through the door.</p>
+        <p id="marble-help">Hold the track or Space to charge. Hold longer to jump farther. Release to launch.</p></div>
+        <button id="marble-reset" type="button">Replay ↻</button>
+      </footer>
+    </section>
+    <a id="page-door" href="#" aria-label="Next page"><canvas aria-hidden="true" width="120" height="264"></canvas></a>
+  </main>
+  <script type="module" src="./app.js?v=mono-home"></script>
+</body>
+</html>
