@@ -1,3 +1,4 @@
+import {drawCantPreview} from './cant.js';
 import {drawWherePreview} from './where.js';
 import {drawSwimPreview} from './swim.js';
 import {drawGoingPreview} from './going.js';
@@ -29,6 +30,7 @@ export function drawStudy(canvas, word, time, pointer) {
   switch(word.id){
     case 'under-control':drawSyncPreview(ctx,time);break;
     case 'play':drawMarblePreview(canvas,time);break;
+    case 'cant':drawCantPreview(ctx,time);break;
     case 'where':drawWherePreview(ctx,time);break;
     case 'going':drawGoingPreview(ctx,time);break;
     case 'gone':
@@ -52,7 +54,7 @@ export function drawStudy(canvas, word, time, pointer) {
       }ring(x,y,30,ink,7);break;
     default:{
       // For pages with no finished motion study, show a moving specimen of their lettering.
-      const colors={love:[pink,'#fff'],home:[green,ink],cant:[ink,'#ff6449'],beyond:[blue,green]};
+      const colors={love:[pink,'#fff'],home:[green,ink],beyond:[blue,green]};
       const [paper,pen]=colors[word.id];
       fill(paper);ctx.save();ctx.translate((x-160)*.1,(y-214)*.1);
       const font=word.font||({home:'Struggle',love:'Imperial Script'}[word.id]);

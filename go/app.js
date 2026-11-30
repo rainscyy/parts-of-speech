@@ -1,3 +1,4 @@
+import {createCant} from './cant.js';
 import {createWhere} from './where.js';
 import {createSwim} from './swim.js';
 import {renderDoorLink} from './door.js';
@@ -392,6 +393,7 @@ function tick(now){
     if(WORDS[pageIndex].id==='play')marbles.frame(now);
     else if(WORDS[pageIndex].id==='under-control')sync.frame(now);
     else if(WORDS[pageIndex].id==='swimming')swim.frame(now);
+    else if(WORDS[pageIndex].id==='cant')cant.frame(now);
     else if(WORDS[pageIndex].id==='where')where.frame(now);
     else if(WORDS[pageIndex].id==='through')through.frame(now);
     else if(WORDS[pageIndex].id==='prompt')promptStudy.frame(now);
@@ -426,6 +428,7 @@ const backLink=document.querySelector('#back-to-reel');
 const detailCanvas=document.querySelector('#detail-study');
 const door=document.querySelector('#page-door');
 const marbles=createMarbleGame(()=>{location.hash=door.hash;});
+const cant=createCant(document.querySelector('#cant-study'));
 const where=createWhere(document.querySelector('#where-study'),()=>{location.hash=door.hash;});
 const swim=createSwim(document.querySelector('#swim-water'));
 const going=createGoing();
@@ -434,7 +437,7 @@ const promptStudy=createPrompt();
 const through=createThrough(()=>{location.hash=door.hash;});
 let detailPointer=null;
 wordPage.addEventListener('pointermove',event=>{
-  if(['play','going','under-control','through','prompt','swimming','where'].includes(WORDS[pageIndex]?.id))return;
+  if(['play','going','under-control','through','prompt','swimming','where','cant'].includes(WORDS[pageIndex]?.id))return;
   const rect=detailCanvas.getBoundingClientRect();
   detailPointer={x:Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width)),y:Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height))};
 });
@@ -450,6 +453,7 @@ function showRoute(fromLanding=false){
   marbles.show(playing);
   landing.hidden=index!==-1;
   wordPage.hidden=index===-1;
+  cant.show(WORDS[index]?.id==='cant');
   const directing=WORDS[index]?.id==='where';
   wordPage.classList.toggle('drawing-where',directing);
   where.show(directing);
