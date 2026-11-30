@@ -335,7 +335,7 @@ const renderGlass=createGlassPass();
 const scene=document.createElement('canvas');
 const sceneCtx=scene.getContext('2d',{alpha:false});
 const artwork=document.createElement('canvas');
-artwork.width=640;artwork.height=856;
+
 let autoLeg=null;
 let previewMove={from:0,to:0,start:0};
 function previewOffsetAt(now){
@@ -344,7 +344,7 @@ function previewOffsetAt(now){
   return previewMove.from+(previewMove.to-previewMove.from)*reelEase(progress);
 }
 function paintReelPreview(now){
-  const resolution=Math.min(devicePixelRatio,1.5);
+  const resolution=Math.min(devicePixelRatio||1,3);
   const w=Math.max(1,Math.round(previewPanel.clientWidth*resolution));
   const h=Math.max(1,Math.round(previewPanel.clientHeight*resolution));
   if(display.width!==w||display.height!==h){
@@ -353,6 +353,11 @@ function paintReelPreview(now){
   const referenceScale=Math.min(w/glassReference.frameWidth,h/glassReference.frameHeight);
   const width=538*referenceScale;
   const height=width*720/538,pitch=width*803/538;
+  // Draw at the physical size of the largest (centered) specimen.
+  const artWidth=Math.max(1,Math.ceil(width*1.2));
+  if(artwork.width!==artWidth){
+    artwork.width=artWidth;artwork.height=Math.ceil(artWidth*428/320);
+  }
   const previewPosition=state.position+previewOffsetAt(now);
   const first=Math.ceil(previewPosition-(h+height)/(2*pitch));
   const last=Math.floor(previewPosition+(h+height)/(2*pitch));

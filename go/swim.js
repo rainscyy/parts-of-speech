@@ -3,30 +3,51 @@ const paper = '#fafaf4';
 const ink = '#245aab';
 const tau = Math.PI * 2;
 
-function floatRing(ctx, x, y, radius) {
+// A small fabric-covered tube. Bake the weave and rounded profile once so
+// pointer motion only has to composite a single transparent sprite.
+let ringArt;
+function makeRingArt() {
+  const sprite=document.createElement('canvas');
+  const size=256;
+  sprite.width=sprite.height=size;
+  const brush=sprite.getContext('2d'),pixels=brush.createImageData(size,size);
+  for(let py=0;py<size;py++) for(let px=0;px<size;px++) {
+    const x=(px+.5-size/2)/(size*.47),y=(py+.5-size/2)/(size*.47);
+    const angle=Math.atan2(y,x),radius=Math.hypot(x,y);
+    const section=(radius-.705-.008*Math.sin(3*angle))/.295;
+    if(Math.abs(section)>=1) continue;
+    const crown=Math.sqrt(1-section*section);
+    const nx=section*Math.cos(angle),ny=section*Math.sin(angle);
+    const light=.83+.23*(-.43*nx-.59*ny+.67*crown);
+    // Three pale webbing wraps turn around the tube. Paired hems follow
+    // the curvature; a faint cross weave stays fixed on the fabric.
+    const phase=3*(angle+.33+.05*section);
+    const fromBand=Math.abs(Math.atan2(Math.sin(phase),Math.cos(phase)));
+    const strap=fromBand<.45;
+    const seam=strap && Math.abs(fromBand-.34)<.049;
+    const grain=Math.sin(px*17.71+py*71.17)*4358.31;
+    const weave=5*Math.sin((px+py)*.91)+4*Math.sin((py-px)*.76)+
+      3*Math.sin(55*angle+section*5)+
+      (grain-Math.floor(grain)-.5)*15+Math.sin(93*angle+section*4)*1.8;
+    const stitch=seam ? (Math.cos(section*25)>-.25?-33:-11) : 0;
+    const dye=strap?[248,232,195]:[255,214,28];
+    const idx=4*(py*size+px);
+    for(let k=0;k<3;k++) pixels.data[idx+k]=dye[k]*light+weave+stitch;
+    pixels.data[idx+3]=255*Math.min(1,(1-Math.abs(section))*35);
+  }
+  brush.putImageData(pixels,0,0);
+  return sprite;
+}
+
+function floatRing(ctx,x,y,radius) {
+  ringArt ||= makeRingArt();
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(1, .89);
-  ctx.lineWidth = radius * .59;
-  ctx.beginPath();
-  ctx.arc(radius * .13, radius * .25, radius * .71, 0, tau);
-  ctx.strokeStyle = 'rgba(20,44,77,.23)';
-  ctx.stroke();
-  const rubber = ctx.createLinearGradient(-radius, -radius, radius, radius);
-  rubber.addColorStop(0, '#ffff86');
-  rubber.addColorStop(.28, '#ffef16');
-  rubber.addColorStop(.72, '#ffdb00');
-  rubber.addColorStop(1, '#eca100');
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * .71, 0, tau);
-  ctx.strokeStyle = rubber;
-  ctx.stroke();
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.arc(0, 0, radius * .83, 3.65, 4.7);
-  ctx.lineWidth = radius * .065;
-  ctx.strokeStyle = '#ffffa6';
-  ctx.stroke();
+  ctx.translate(x,y);ctx.rotate(-.13);ctx.scale(1,.89);
+  const half=radius/.94;
+  ctx.shadowColor='rgba(32,62,82,.22)';
+  ctx.shadowBlur=radius*.14;
+  ctx.shadowOffsetY=radius*.10;
+  ctx.drawImage(ringArt,-half,-half,2*half,2*half);
   ctx.restore();
 }
 

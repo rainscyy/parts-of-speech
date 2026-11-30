@@ -1,15 +1,15 @@
 import {createPromptTimeline,fragments,hashText,defaultSteering} from './prompt-model.js';
-const PAPER='#e6e0d8',INK='#302e30';
-const colors=['64,75,241','253,139,136','18,147,91','251,195,68','118,100,235'];
+const PAPER='#f1ebe3',INK='#302e30';
+const colors=['46,62,232','255,120,117','5,151,94','255,196,47','112,76,213'];
 const code='const direction = prompt.next(); stream { delta: token } / language / 0123456789 () => return path; ';
 function field(canvas){
- const ctx=canvas.getContext('2d'),bloom=document.createElement('canvas'),bctx=bloom.getContext('2d');
+ const ctx=canvas.getContext('2d');
  let w=0,h=0,letters=[],dpr=1;
  function resize(width,height,pixelRatio=1){
   if(w===width&&h===height&&dpr===pixelRatio)return;
   w=width;h=height;dpr=pixelRatio;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-  bloom.width=Math.ceil(w/3);bloom.height=Math.ceil(h/3);letters=[];
-  const size=w<600?11:13,step=size*.86,line=size*1.43;
+  letters=[];
+  const size=w<600?11:13,step=size*1.12,line=size*1.43;
   for(let col=0;col<w/step+2;col++)for(let row=0;row<h/line+2;row++){
    const seed=hashText(col+':'+row),band=Math.sin(col*.31)+Math.cos(row*.16+col*.08);
    if(band<-.45||(seed%17===0))continue;
@@ -21,17 +21,19 @@ function field(canvas){
  function draw(state,pointer=null,preview=false){
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=PAPER;ctx.fillRect(0,0,w,h);
   const sx=state.x*w,sy=state.y*h,t=state.phase;
-  // Low-resolution radial pigments create soft boundaries without a static image.
-  bctx.clearRect(0,0,bloom.width,bloom.height);
-  const bw=bloom.width,bh=bloom.height;
+  // The pigments blend on paper. Type is printed on its own sharp layer.
   for(let i=0;i<7;i++){
-   const bx=(i<3?state.x+Math.sin(i*2.3+t*.22)*.15:.15+(i-3)*.22+Math.sin(t*.2+i)*.06)*bw;
-   const by=(i<3?state.y+Math.cos(i*2.5+t*.28)*.13:.48+Math.sin(i*3+t*.3)*.28)*bh;
-   const r=Math.min(bw,bh)*(.17+(i%3)*.025),g=bctx.createRadialGradient(bx,by,0,bx,by,r);
-   g.addColorStop(0,`rgba(${colors[i%5]},.90)`);g.addColorStop(.3,`rgba(${colors[i%5]},.78)`);g.addColorStop(.62,`rgba(${colors[i%5]},.33)`);g.addColorStop(1,`rgba(${colors[i%5]},0)`);
-   bctx.fillStyle=g;bctx.beginPath();bctx.ellipse(bx,by,r,r*(.78+Math.sin(i+t*.1)*.2),i*.8,0,Math.PI*2);bctx.fill();
+   const bx=(i<3?state.x+Math.sin(i*2.3+t*.22)*.13:.12+(i-3)*.25+Math.sin(t*.2+i)*.06)*w;
+   const by=(i<3?state.y+Math.cos(i*2.5+t*.28)*.11:.49+Math.sin(i*3+t*.3)*.31)*h;
+   const radius=Math.min(w,h)*(.145+(i%3)*.024);
+   ctx.save();ctx.translate(bx,by);ctx.rotate(i*.9+.15*Math.sin(t*.2));ctx.scale(1.3,.78+.14*Math.sin(i));
+   const g=ctx.createRadialGradient(-radius*.16,-radius*.08,0,0,0,radius);
+   const pigment=colors[i%colors.length];
+   for(const [offset,alpha] of [[0,.97],[.32,.92],[.54,.75],[.72,.38],[.88,.08],[1,0]]){
+    g.addColorStop(offset,`rgba(${pigment},${alpha})`);
+   }
+   ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
   }
-  ctx.filter='blur(16px)';ctx.drawImage(bloom,0,0,w,h);ctx.filter='none';
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`${w<600?11:13}px "SFMono-Regular",Consolas,monospace`;
   for(const l of letters){
    const dx=l.x-sx,dy=l.y-sy,d=Math.hypot(dx,dy),push=Math.exp(-d*d/(w*.12)**2);
@@ -39,7 +41,7 @@ function field(canvas){
    let y=l.y+Math.cos(l.x*.014+t*.65)*8+dy*push*.18;
    if(pointer){const pd=Math.hypot(x-pointer.x,y-pointer.y);if(pd<80){x+=(x-pointer.x)*(1-pd/80)*.25;y+=(y-pointer.y)*(1-pd/80)*.25;}}
    const lit=l.source===state.source&&state.stage!=='ready';
-   ctx.fillStyle=lit?'rgba(35,30,44,.94)':'rgba(42,38,40,.62)';
+   ctx.fillStyle=lit?'rgba(35,30,44,.94)':'rgba(42,38,40,.82)';
    if(lit&&l.seed%8===0){ctx.fillStyle='rgba(255,248,211,.75)';ctx.fillRect(x-6,y-8,12,16);ctx.fillStyle=INK;}
    ctx.fillText(l.c,x,y);
   }
@@ -50,7 +52,7 @@ function field(canvas){
   ctx.beginPath();ctx.arc(sx,sy,preview?7:11,0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.92)';ctx.lineWidth=2;ctx.stroke();
   ctx.beginPath();ctx.arc(sx,sy,2.3,0,Math.PI*2);ctx.fillStyle=INK;ctx.fill();
   if(!preview){
-   const fade=ctx.createLinearGradient(0,h*.76,0,h);fade.addColorStop(0,'rgba(230,224,216,0)');fade.addColorStop(1,'rgba(230,224,216,.94)');ctx.fillStyle=fade;ctx.fillRect(0,h*.76,w,h*.24);
+   const fade=ctx.createLinearGradient(0,h*.76,0,h);fade.addColorStop(0,'rgba(241,235,227,0)');fade.addColorStop(1,'rgba(241,235,227,.94)');ctx.fillStyle=fade;ctx.fillRect(0,h*.76,w,h*.24);
   }
  }
  return {resize,draw};
@@ -65,7 +67,7 @@ export function createPrompt(){
  const fan=host.querySelector('.prompt-fan'),fanKnob=fan.querySelector('.fan-knob'),fanLink=fan.querySelector('.fan-link'),fanLabels=fan.querySelector('.fan-labels'),vector=host.querySelector('.prompt-vector'),qRange=host.querySelector('.prompt-quality'),sRange=host.querySelector('.prompt-strength');
  let active=false,last=0,shown='',branchCount=0,settings=defaultSteering(),dimension='tone',dragging=false,beforeDrag='',selectionStart=null,painted='',ui='';
  const NS='http://www.w3.org/2000/svg';
- function resize(){if(active){renderer.resize(host.clientWidth,host.clientHeight,Math.min(devicePixelRatio||1,1.5));painted='';ui='';}}
+ function resize(){if(active){renderer.resize(host.clientWidth,host.clientHeight,Math.min(devicePixelRatio||1,3));painted='';ui='';}}
  new ResizeObserver(resize).observe(host);
  function steering(){
   const c=settings[dimension],angle=(160-c.value*140)*Math.PI/180,r=35+c.strength*105,x=200+Math.cos(angle)*r,y=18+Math.sin(angle)*r;
@@ -76,7 +78,7 @@ export function createPrompt(){
   qRange.setAttribute('aria-valuetext',quality(dimension,c));
   fanLabels.replaceChildren(...dimensions[dimension].map((label,i,all)=>{const a=(160-i/(all.length-1)*140)*Math.PI/180,t=document.createElementNS(NS,'text');t.setAttribute('x',200+Math.cos(a)*163);t.setAttribute('y',22+Math.sin(a)*151);t.setAttribute('text-anchor','middle');t.textContent=label;t.classList.toggle('chosen',label===quality(dimension,c));return t;}));
   host.querySelectorAll('[data-dimension]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.dimension===dimension);b.querySelector('output').textContent=quality(b.dataset.dimension,settings[b.dataset.dimension]);});
-  lock.textContent=settings.lock?'“'+settings.lock+'” ×':'Click a word in the text to hold it.';
+  lock.textContent=settings.lock?'“'+settings.lock+'” ×':'Click a generated word to carry it into the next passage.';
   lock.classList.toggle('has-lock',!!settings.lock);lock.disabled=!settings.lock;
   host.dataset.lock=settings.lock;host.dataset.tone=quality('tone',settings.tone);
  }
@@ -91,14 +93,18 @@ export function createPrompt(){
  }
  function update(){
   const b=model.branch,f=model.frame;
+  host.dataset.started=String(!!b);
   host.dataset.cursor=String(model.cursor);host.dataset.head=String(model.head);host.dataset.branch=String(b?.id||0);host.dataset.playing=String(model.playing);
   pause.disabled=!b;back.disabled=!b||model.cursor===0;range.disabled=!b;branches.disabled=!b;
   pause.textContent=model.playing?'Pause':b&&model.cursor===b.frames.length-1?'Replay':'Resume';
   range.max=String(Math.max(1,model.head));range.value=String(model.cursor);range.setAttribute('aria-valuetext',`Step ${model.cursor} of ${model.head}`);
   position.textContent=String(model.cursor).padStart(3,'0')+' / '+String(model.head).padStart(3,'0');
-  stage.textContent=!b?'01 / GIVE IT A DIRECTION':dragging?'STEERING THE NEXT WORDS':model.cursor===b.frames.length-1?'ONE POSSIBLE ENDING':!model.playing?'PAUSED · ANOTHER FUTURE IS POSSIBLE':f.stage==='gathering'?'GATHERING FRAGMENTS':'COMPOSING · '+quality('tone',settings.tone).toUpperCase();
+  stage.textContent=!b?'YOUR INSTRUCTION':dragging?'STEERING THE NEXT WORDS':model.cursor===b.frames.length-1?'ONE POSSIBLE ENDING':!model.playing?'PAUSED · ANOTHER FUTURE IS POSSIBLE':f.stage==='gathering'?'GATHERING FRAGMENTS':'COMPOSING · '+quality('tone',settings.tone).toUpperCase();
   if(shown!==f.text){shown=f.text;words(f.text);if(model.playing)page.scrollTop=page.scrollHeight;}
-  empty.hidden=!!f.text;submit.textContent=b?'Branch ↗':'GO ↗';
+  empty.hidden=!!f.text;
+  empty.firstChild.textContent=b?'Gathering letters…':'What should the sentence do?';
+  empty.querySelector('span').textContent=b?'The first words will appear here.':'Keep the example above or write your own, then press Generate.';
+  submit.textContent=b?'New path ↗':'Generate ↗';
   if(branchCount!==model.branches.length){branches.replaceChildren(...model.branches.map((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${String(v.id).padStart(2,'0')} · ${v.reason==='instruction'?v.instruction.slice(0,26):v.reason}`;return o;}));branchCount=model.branches.length;}
   if(b)branches.value=String(model.current);
   const workspace=host.querySelector('.prompt-workspace').getBoundingClientRect(),caret=host.querySelector('.prompt-caret').getBoundingClientRect(),origin=fan.querySelector('.fan-origin').getBoundingClientRect(),pageBox=page.getBoundingClientRect();
@@ -134,7 +140,8 @@ export function createPrompt(){
 }
 let preview,previewModel,previewCanvas;
 export function drawPromptPreview(ctx,time){
- if(!preview){previewCanvas=document.createElement('canvas');preview=field(previewCanvas);preview.resize(320,428);previewModel=createPromptTimeline();previewModel.submit('Find a quieter way through water.');}
+ if(!preview){previewCanvas=document.createElement('canvas');preview=field(previewCanvas);previewModel=createPromptTimeline();previewModel.submit('Find a quieter way through water.');}
+ preview.resize(320,428,ctx.canvas.width/320);
  const b=previewModel.branch;b.head=b.frames.length-1;previewModel.seek(Math.floor(time*9)%b.frames.length);
  preview.draw(previewModel.frame,null,true);ctx.drawImage(previewCanvas,0,0,320,428);
 }

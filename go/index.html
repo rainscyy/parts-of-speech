@@ -42,11 +42,11 @@
       <header class="prompt-heading"><span>GO /PROMPT</span><span>Interactive simulation · no live LLM</span></header>
       <div class="prompt-workspace">
         <svg class="prompt-trace" aria-hidden="true"><path/></svg>
-        <div class="prompt-topline"><span class="prompt-stage" role="status"></span><label>PATH <select aria-label="Choose an earlier branch"><option>01</option></select></label></div>
-        <form class="prompt-instruction"><label class="sr-only" for="prompt-instruction">Give the character field an instruction</label><textarea id="prompt-instruction" rows="1" maxlength="400" spellcheck="false" placeholder="Where should the words go?">Find a quieter way through the noise.</textarea><button type="submit">GO ↗</button></form>
+        <div class="prompt-topline"><span class="prompt-stage" role="status"></span><label>SAVED PATHS <select aria-label="Choose an earlier branch"><option>01</option></select></label></div>
+        <form class="prompt-instruction"><label class="sr-only" for="prompt-instruction">Give the character field an instruction</label><textarea id="prompt-instruction" rows="1" maxlength="400" spellcheck="false" placeholder="Where should the words go?">Find a quieter way through the noise.</textarea><button type="submit">Generate ↗</button></form>
         <div class="prompt-page" tabindex="0" aria-label="Generated text. Select a phrase or click a word to lock it.">
           <div class="prompt-gutter" aria-hidden="true"></div>
-          <div class="prompt-body"><p class="prompt-empty">A sentence can go more than one way.<br><span>Start it. Catch a word. Steer what comes next.</span></p><div class="prompt-result" aria-label="Composed output"></div><span class="prompt-caret" aria-hidden="true">O</span></div>
+          <div class="prompt-body"><p class="prompt-empty">What should the sentence do?<br><span>Keep the example above or write your own, then press Generate.</span></p><div class="prompt-result" aria-label="Composed output"></div><span class="prompt-caret" aria-hidden="true">O</span></div>
         </div>
         <div class="prompt-lockbar"><span>FOCUS</span><button type="button" class="prompt-lock" aria-label="Clear locked phrase">Click a word in the text to hold it.</button></div>
         <div class="prompt-controller">
@@ -68,7 +68,7 @@
           <div class="prompt-fine-controls"><label>QUALITY <input type="range" class="prompt-quality" min="0" max="100" value="34" aria-label="Steering quality"></label><label>STRENGTH <input type="range" class="prompt-strength" min="0" max="100" value="75" aria-label="Steering strength"></label></div>
         </div>
         <div class="prompt-transport"><button type="button" data-action="pause">Pause</button><button type="button" data-action="back">↶ Back</button><input class="prompt-timeline" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind the generated path"><output class="prompt-position"></output></div>
-        <p class="prompt-note">Drag the O: angle = quality, distance = strength. Rewind to try another future.</p>
+        <p class="prompt-note">Pause and drag the timeline back to a word. Choose tone, pace, or surprise. Drag the red dot toward a label and release to write a new continuation. Farther out gives the setting more weight.</p>
         <p class="prompt-credit">Local text composition · interaction reference: <a href="https://github.com/chuanqisun/spaceship" target="_blank" rel="noreferrer">Spaceship IDE / Chuanqi Sun</a></p>
       </div>
     </section>

@@ -312,7 +312,15 @@ a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 }
 
 #word-page.drawing-swim{background:#fafaf4;color:#245aab;color-scheme:light}
-.drawing-swim #detail-study,.drawing-swim .scene-heading{display:none}
+.drawing-swim #detail-study{display:none}
+.drawing-swim .scene-heading{top:clamp(30px,7vh,72px);display:flex;justify-content:center}
+.drawing-swim #word-title{transform-origin:top center}
+.drawing-swim #word-title .asset-slot{background:linear-gradient(#174c8a 0 55%,#468fc3 55% 100%);mask:var(--art-mask) center / 100% 100% no-repeat}
+.drawing-swim #word-title img{visibility:hidden}
 .drawing-swim #back-to-reel{z-index:2}
 #swim-water{position:absolute;top:calc(var(--scene-top) + 24px);left:0;width:100%;height:calc(100% - var(--scene-top) - 24px);touch-action:none;cursor:none}
 #swim-water:focus-visible{outline:2px solid #245aab;outline-offset:-2px}
+
+#prompt-study[data-started="false"] :is(.prompt-lockbar,.prompt-controller,.prompt-transport,.prompt-note,.prompt-topline label,.prompt-caret){display:none}
+.prompt-empty span,.prompt-note{color:#655c55}
+.prompt-note{max-width:70ch;font-size:12px;line-height:1.55}
