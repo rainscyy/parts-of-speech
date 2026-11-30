@@ -1,3 +1,4 @@
+import {drawWherePreview} from './where.js';
 import {drawSwimPreview} from './swim.js';
 import {drawGoingPreview} from './going.js';
 import {drawSyncPreview} from './sync.js';
@@ -28,13 +29,7 @@ export function drawStudy(canvas, word, time, pointer) {
   switch(word.id){
     case 'under-control':drawSyncPreview(ctx,time);break;
     case 'play':drawMarblePreview(canvas,time);break;
-    case 'where':
-      fill(blue);
-      for(let i=30;i>0;i--){
-        const t=i/30;
-        circle(x+(40-x)*t,y+(344-y)*t+60*Math.sin(t*Math.PI*2),1.5+2*(1-t),green);
-      }
-      ring(x,y,30,green,10);break;
+    case 'where':drawWherePreview(ctx,time);break;
     case 'going':drawGoingPreview(ctx,time);break;
     case 'gone':
       fill('#edece7');

@@ -1,3 +1,4 @@
+import {createWhere} from './where.js';
 import {createSwim} from './swim.js';
 import {renderDoorLink} from './door.js';
 import {createGoing} from './going.js';
@@ -391,6 +392,7 @@ function tick(now){
     if(WORDS[pageIndex].id==='play')marbles.frame(now);
     else if(WORDS[pageIndex].id==='under-control')sync.frame(now);
     else if(WORDS[pageIndex].id==='swimming')swim.frame(now);
+    else if(WORDS[pageIndex].id==='where')where.frame(now);
     else if(WORDS[pageIndex].id==='through')through.frame(now);
     else if(WORDS[pageIndex].id==='prompt')promptStudy.frame(now);
     else if(WORDS[pageIndex].id!=='going')drawStudy(detailCanvas,WORDS[pageIndex],reduced.matches?0:now/1000,detailPointer);
@@ -424,6 +426,7 @@ const backLink=document.querySelector('#back-to-reel');
 const detailCanvas=document.querySelector('#detail-study');
 const door=document.querySelector('#page-door');
 const marbles=createMarbleGame(()=>{location.hash=door.hash;});
+const where=createWhere(document.querySelector('#where-study'),()=>{location.hash=door.hash;});
 const swim=createSwim(document.querySelector('#swim-water'));
 const going=createGoing();
 const sync=createSync();
@@ -431,7 +434,7 @@ const promptStudy=createPrompt();
 const through=createThrough(()=>{location.hash=door.hash;});
 let detailPointer=null;
 wordPage.addEventListener('pointermove',event=>{
-  if(['play','going','under-control','through','prompt','swimming'].includes(WORDS[pageIndex]?.id))return;
+  if(['play','going','under-control','through','prompt','swimming','where'].includes(WORDS[pageIndex]?.id))return;
   const rect=detailCanvas.getBoundingClientRect();
   detailPointer={x:Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width)),y:Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height))};
 });
@@ -447,6 +450,9 @@ function showRoute(fromLanding=false){
   marbles.show(playing);
   landing.hidden=index!==-1;
   wordPage.hidden=index===-1;
+  const directing=WORDS[index]?.id==='where';
+  wordPage.classList.toggle('drawing-where',directing);
+  where.show(directing);
   const swimming=WORDS[index]?.id==='swimming';
   wordPage.classList.toggle('drawing-swim',swimming);
   swim.show(swimming);
@@ -467,7 +473,7 @@ function showRoute(fromLanding=false){
     door.href='#/'+next.id;
     door.setAttribute('aria-label','Enter '+next.title);
     door.title='Enter '+next.title;
-    door.hidden=playing||squeezing;
+    door.hidden=playing||squeezing||directing;
     wordPage.dataset.scene=WORDS[index].id;
     if(!playing){
       const sideByScene={gone:'bottom',crazy:'left',swimming:'left',beyond:'bottom'};
@@ -491,7 +497,7 @@ function showRoute(fromLanding=false){
     wordTitle.setAttribute('aria-label',WORDS[index].title);
     document.title=WORDS[index].title;
     fitStage();
-    (playing?marbles.board:backLink).focus({preventScroll:true});
+    (directing?where.board:playing?marbles.board:backLink).focus({preventScroll:true});
     detailPointer=null;
     state.lastFrame=0;
     if(!document.hidden)frameId=requestAnimationFrame(tick);
