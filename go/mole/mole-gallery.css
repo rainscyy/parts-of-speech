@@ -48,3 +48,17 @@ figure{margin:0 0 1rem}figure img{display:block;width:100%;max-height:58vh;objec
 .album .field{grid-column:2;grid-row:1}
 .rail h1{left:var(--chapter-x);top:var(--chapter-y)}
 .rail p{left:var(--chapter-x);top:calc(var(--chapter-y) + 2 * var(--chapter-size))}
+
+.field .stamp[role="img"]{cursor:inherit}
+
+/* Size the two-line chapter title from the usable width of its paper rail. */
+body.album .rail{
+  --chapter-x:var(--chapter-inset);
+  container-type:inline-size;
+  padding-inline:var(--chapter-inset);
+  padding-top:var(--chapter-y);
+  justify-content:flex-start;
+}
+body.album .rail h1,
+body.album .rail p{position:static}
+body.album .rail h1{font-size:min(var(--chapter-size),26cqi)}
