@@ -1,0 +1,54 @@
+*{box-sizing:border-box}
+.burrow-page{margin:0;background:#dadfc8;color:#183724;font:900 16px Fraunces,Georgia,serif}
+.descent{height:210vh;height:210svh}
+.room{--progress:0;--tv-width:min(70vw,65svh,900px);--ink:#173c29;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;isolation:isolate;color:var(--ink)}
+.room::after{content:'';position:absolute;inset:0;background:url('./assets/mole/grain.png');opacity:.18;mix-blend-mode:multiply;pointer-events:none;z-index:4}
+.room header,.return,.room footer{position:absolute;z-index:3}
+.return{top:4vh;left:4vw;color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+.room header{top:4svh;left:5vw;right:auto}.room h1{font:400 clamp(30px,4.5vw,68px)/1 Flavors,serif;margin:0}
+.picture{position:absolute;top:46%;left:50%;width:var(--tv-width);aspect-ratio:1448/1080;transform:translate(-55.5%,-50%)}
+.picture video{display:block;width:100%;height:100%;object-fit:contain;background:#171a19;border-radius:calc(4% * var(--progress));position:relative}
+.tv-case{position:absolute;inset:-9% -18% -10% -7%;border-radius:9% 7% 8% 6%;border:6px solid #49382e;box-shadow:inset 0 0 0 5px #d2a16c,0 10px 5px #23160a88;background:repeating-linear-gradient(3deg,#996847 0 5px,#926245 7px,#9f7050 8px);opacity:var(--progress)}
+.tv-case i{position:absolute;right:4%;top:22%;width:6%;aspect-ratio:1;border:4px solid #674c37;border-radius:48%;background:linear-gradient(65deg,#e8c48d 42%,#6e5844 45% 55%,#e0b880 58%)}
+.tv-case i+i{top:38%}.tv-case b{position:absolute;right:3.3%;width:7%;top:59%;height:22%;background:repeating-linear-gradient(#493c33 0 3px,transparent 3px 7px)}
+.room footer{bottom:4vh;text-align:center}.room footer p{font:900 clamp(25px,3.2vw,49px)/1.2 Fraunces,serif;margin:0 0 8px}
+button{font:inherit;cursor:pointer}.descend{background:transparent;border:0;border-bottom:1px dashed currentColor;color:inherit;padding:4px 0}
+.start-film{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #f6e4b9;border-radius:50%;width:clamp(56px,6vw,82px);aspect-ratio:1;background:#193428da;color:#f6e4b9;display:grid;place-items:center}.start-film svg{width:58%}
+[hidden]{display:none!important}.under{--ink:#f7e6bc}
+@media(max-width:640px){.room header{top:4vh}}
+
+.title-play{display:none;width:.82em;vertical-align:-.03em}.arrived .title-play{display:inline-block}
+.selected-stamp{position:absolute;inset:50% 0 auto;transform:translateY(-50%);aspect-ratio:1.25;padding:15px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:7px;background:#f4ebcf url('./assets/mole/grain.png');color:#213c28;opacity:clamp(0,calc(1 - var(--progress)*2),1);pointer-events:none;mask:linear-gradient(#000 0 0) center/calc(100% - 10px) calc(100% - 10px) no-repeat,radial-gradient(circle at center,transparent 3px,#000 4px) -6px -6px/13px 13px}
+.selected-stamp img{width:100%;height:100%;object-fit:cover}.selected-stamp span{font:900 clamp(12px,1.2vw,20px) Fraunces,serif}
+.picture video{opacity:clamp(0,calc(var(--progress)*2),1)}.film-label a{color:inherit}
+.selected-stamp{mask:linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat,radial-gradient(circle at 50% 0,transparent 3px,#000 4px) top/13px 7px repeat-x,radial-gradient(circle at 50% 100%,transparent 3px,#000 4px) bottom/13px 7px repeat-x,radial-gradient(circle at 0 50%,transparent 3px,#000 4px) left/7px 13px repeat-y,radial-gradient(circle at 100% 50%,transparent 3px,#000 4px) right/7px 13px repeat-y}
+
+.surface-layer{position:absolute;inset:0;pointer-events:none;transform:translateY(calc(-105% * var(--progress)));opacity:calc(1 - var(--progress))}
+.stamp-path{position:absolute;inset:0 0 32%;overflow:hidden}
+.stamp-path .selected-stamp{inset:auto;top:calc(52.94% + var(--sink)*61%);left:50%;width:var(--burrow-mouth-width);transform:translate(-50%,-50%) scale(calc(1 - .77 * var(--sink)));opacity:1;background-color:#f4ebcf;background-image:none}
+.mound{position:absolute;top:68%;left:50%;width:var(--burrow-mouth-width);aspect-ratio:3.6;transform:translateX(-50%);background:url('./assets/mole/mound-source.png') 42% 76%/155% auto;clip-path:polygon(0 98%,4% 88%,9% 74%,12% 69%,18% 45%,24% 25%,28% 8%,30% 2%,40% 3%,49% 1%,62% 2%,70% 0,74% 9%,79% 29%,86% 50%,92% 72%,97% 89%,100% 98%,86% 99%,67% 98%,48% 100%,25% 99%)}
+.picture{opacity:var(--progress);pointer-events:none}.arrived .picture{pointer-events:auto}
+.room footer p{display:none}.arrived footer p{display:block}
+@media(prefers-reduced-motion:reduce){.surface-layer{transform:none}}
+
+.arrived header,.arrived footer{display:none}
+.room .start-film{position:absolute;top:calc(46% + var(--tv-width)*.448 + 10px);left:50%;width:auto;height:auto;aspect-ratio:auto;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.28em;padding:.08em .25em;background:none;border:0;border-radius:0;color:#ffedbd;font:400 clamp(32px,5vw,70px)/1.15 Flavors,serif;text-shadow:0 2px 4px #2e1b10}
+.room .start-film svg{width:.78em}
+
+
+.notes-link{display:none;position:absolute;bottom:3svh;left:50%;transform:translateX(-50%);color:#ffedbd;text-underline-offset:.22em}.arrived .notes-link{display:block}
+#episode-notes{padding:clamp(48px,8vw,120px) max(7vw,calc((100% - 840px)/2));background:#efe5c9 url('./assets/mole/grain.png');background-blend-mode:soft-light;color:#213f2c;line-height:1.55}
+#episode-notes h2{font:400 clamp(52px,8vw,116px)/1 Flavors,serif;margin:0 0 .5em}
+#episode-notes h3{font-size:clamp(24px,3.3vw,48px);line-height:1.1;margin:0}
+#episode-notes section{padding:2em 0;border-top:1px solid #887d61}
+#episode-notes p,#episode-notes summary{font-size:clamp(17px,1.7vw,24px)}
+#episode-notes summary{cursor:pointer;padding:.45em 0}
+#episode-notes mark{color:inherit;background:#f6cf66;padding:0 .08em;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:.16em}
+#episode-notes figure{margin:1em 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.4em;align-items:center}
+.detail-crop{aspect-ratio:1.55;overflow:hidden}.detail-crop img{width:100%;height:100%;object-fit:cover;transform:scale(1.55)}
+#episode-notes a{color:inherit;font-size:.88em}#episode-notes section>a{display:inline-block;margin-top:1.5em}
+@media(max-width:600px){#episode-notes figure{grid-template-columns:1fr}}
+
+.room h1{font-size:var(--chapter-size);line-height:1}
+.room .into-word{display:block}
+.room.arrived .into-word{display:none}

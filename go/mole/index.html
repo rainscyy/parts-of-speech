@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>if (!location.hash.startsWith('#/') || location.hash === '#/landing') document.documentElement.classList.add('forest-route');</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="GO — an exploration of motion, direction, and changing states.">
+  <title>Go · The Little Mole</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='white' stroke-width='9'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css?v=imperial-script">
+  <link rel="stylesheet" href="../style.css?v=mono-home">
+  <link rel="stylesheet" href="./mole.css">
+<script type="module" src="./mole-runner.js"></script></head>
+<body>
+  <section class="forest-cover" hidden aria-labelledby="cover-go">
+    <div class="cover-copy"><h1 id="cover-go">Go</h1>
+    <p>What happens to a story when the way we move through it changes? In the Little Mole’s forest, a scroll carries us past a hundred small moments. Stop at one, follow it underground, and see what you can carry home.</p>
+    <nav aria-label="Project links"><a href="./proposal.html">Read the proposal</a><a href="#/landing">Into the forest ↓</a></nav></div>
+  </section>
+  <main id="landing" aria-label="GO — choose a state of motion" data-mode="color">
+    <h1 class="sr-only">GO</h1>
+    <div id="menu-panel"><div id="stage">
+      <div id="prefix" aria-hidden="true"></div>
+      <nav id="reel" aria-label="States of GO"></nav>
+    </div></div>
+    <aside id="preview-panel" aria-hidden="true"><canvas id="glass-reel"></canvas></aside>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <script type="module" src="./mole-landing.js"></script>
+</body>
+</html>

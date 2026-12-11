@@ -1,0 +1,76 @@
+@font-face{font-family:Flavors;src:url('./assets/fonts/Flavors-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Fraunces;src:url('./assets/fonts/Fraunces-Variable.ttf') format('truetype');font-weight:100 900;font-display:swap}
+.story,.album{--ink:#09250d;--paper:#f3eacb;color:var(--ink);font:900 16px Fraunces,Georgia,serif;color-scheme:light}
+#landing.story{background:var(--paper)}
+.story::after,.album::after{content:"";pointer-events:none;position:fixed;inset:0;z-index:8;background:url('./assets/mole/grain.png') repeat;mix-blend-mode:multiply;opacity:.24}
+.story #menu-panel{inset:0 47% 0 0}
+.story #stage{width:1000px;height:1100px;overflow:visible}
+.story #preview-panel{inset:0 0 0 53%;background:#bfcda8}
+.story #glass-reel{width:100%;height:100%}
+.story #prefix,.story .word{font:400 124px/1 Flavors,Georgia,serif;white-space:nowrap;color:var(--ink);background:none;padding:0;letter-spacing:.01em}
+.story #prefix{top:50%;left:auto;right:59%;height:1em;transition:transform .14s ease-out}
+.story .word{width:max-content;height:1em;left:44%;text-align:left;transition:color .18s ease, left .18s ease}
+.story .word[data-selected=false]{color:#67775a}
+.story .word[data-selected=true]{color:#09250d}
+.story .word[data-join=true][data-selected=true]{left:41%}
+.story .word[data-prefix=true][data-selected=true]{left:auto;right:67%}
+.story:has(.word[data-prefix=true][data-selected=true]) #prefix{right:45%}
+.story .word:focus-visible,.story a:focus-visible,.album :focus-visible{outline:2px dashed currentColor;outline-offset:5px}
+.story-head,.story-foot{position:absolute;left:4vw;z-index:3;display:flex;align-items:baseline;gap:12px}
+.story-head{top:3vh;font-size:clamp(16px,1.6vw,24px);font-style:italic}
+.story-foot{bottom:2.8vh;font-size:clamp(13px,1.1vw,18px)}
+.story-foot button{color:inherit;border-bottom:1px dotted;cursor:pointer}
+.film-caption{position:absolute;left:53%;width:47%;bottom:3vh;text-align:center;pointer-events:none}
+.film-caption a{pointer-events:auto;background:#f3eacb;color:var(--ink);display:inline-block;padding:6px 13px;text-decoration:none;border-radius:100px;font-size:clamp(12px,1.05vw,17px)}
+@media(max-width:650px) and (orientation:portrait){.story #menu-panel{inset:8% 0 51%}.story #preview-panel{inset:55% 0 0}.story #stage{height:980px}.film-caption{left:0;width:100%;bottom:2%}.story-foot{top:51%;bottom:auto}.story-head{top:2%}}
+@media(prefers-reduced-motion:reduce){.story *{transition:none!important}}
+
+@media(prefers-reduced-motion:no-preference){.album main{animation:unfold-album 420ms cubic-bezier(.2,.7,.2,1) both}@keyframes unfold-album{from{opacity:.5;transform:scale(1.012)}to{opacity:1;transform:none}}}
+
+.story .play-mark{display:block;width:.91em;height:.91em;pointer-events:none}
+body.forest-story{overflow-y:auto;scroll-snap-type:y mandatory;background:#efe7c9}
+.forest-cover,#landing.story{scroll-snap-align:start;scroll-snap-stop:always}
+#landing.story{position:relative;height:100%}
+.forest-cover{position:relative;min-height:100%;display:grid;align-items:start;color:#173524;background:#f4efda url('./assets/mole/cover-mountains.webp') center bottom/cover no-repeat;isolation:isolate}
+.forest-cover[hidden]{display:none}
+.forest-cover::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('./assets/mole/grain.png');opacity:.2;mix-blend-mode:multiply}
+.cover-copy{text-shadow:0 1px 2px #fff,0 0 8px #fffc,0 0 18px #fffa;margin:clamp(24px,6vh,70px) 6vw;max-width:min(34vw,29rem);font:900 clamp(16px,1.45vw,22px)/1.45 Fraunces,Georgia,serif}
+.cover-copy h1{font:400 clamp(80px,11vw,170px)/1 Flavors,serif;margin:0}
+.cover-copy nav{display:flex;flex-wrap:wrap;gap:.5em 1.3em}
+.cover-copy a,.story-foot a{color:inherit;text-underline-offset:5px}
+@media(max-aspect-ratio:5/4){.forest-cover{background-position:37% bottom}.cover-copy{max-width:min(80vw,32rem)}}
+@media(max-height:550px) and (orientation:landscape){.cover-copy{margin:3vh 4vw}.cover-copy h1{font-size:60px}}
+
+
+.story-foot button{font:inherit}
+.album .go-back,.room .go-back{display:inline-flex;align-items:center;gap:.32em;border:0;text-decoration:none;min-height:58px;font-size:clamp(24px,2.15vw,36px);line-height:1.1}
+.go-back span{text-decoration:underline;text-underline-offset:.18em}
+.go-back::before{content:'';flex:none;width:2.1em;height:2.1em;background:url('./assets/mole/back-arrow.png') center/100% 100%;clip-path:polygon(3% 74%,9.5% 54%,27% 32%,43.6% 28%,48% 39%,63% 29%,82% 12%,90.5% 17%,95.5% 32%,99.3% 49%,80.8% 62.6%,64% 72%,65.3% 83%,37% 90%,8.5% 86%)}
+
+@media(max-width:1000px){.album .rail .go-back{flex-direction:column;align-items:flex-start;gap:0;font-size:22px;white-space:nowrap}}
+
+.album,.burrow-page{--burrow-mouth-width:min(79.2vw,67.2svh,744px)}
+
+@media(prefers-reduced-motion:no-preference){
+  .go-back:hover::before,.go-back:focus-visible::before{animation:tip-arrow .42s ease-out}
+  @keyframes tip-arrow{0%,100%{transform:rotate(0)}45%{transform:rotate(-17deg)}75%{transform:rotate(4deg)}}
+}
+/* Leave a paper sky above the trees for the opening text. */
+.forest-cover{background-position:center bottom}
+.forest-cover::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 54% 80% at 8% 5%,#f4efda 0 45%,#f4efdaeb 62%,transparent 88%)}
+.cover-copy{margin:4vh 5vw;max-width:min(33vw,27rem);text-shadow:none;font-weight:650;line-height:1.5}
+.cover-copy h1{font-size:clamp(68px,8vw,118px)}
+@media(max-width:700px){.forest-cover{background-position:35% bottom}.forest-cover::before{background:linear-gradient(to bottom,#f4efda 0 32%,#f4efdaee 42%,transparent 62%)}.cover-copy{max-width:80vw}}
+
+html.forest-route, .forest-route body, .forest-route #landing, .forest-route #menu-panel{background-color:#f3eacb}
+.forest-route #preview-panel{background-color:#bfcda8}
+:root{--chapter-rail:max(165px,19vw);--chapter-inset:clamp(12px,2vw,34px);--chapter-size:clamp(36px,4.2vw,76px)}
+@media(max-width:600px){:root{--chapter-rail:108px;--chapter-inset:10px;--chapter-size:25px}}
+.focus-back:not(:focus-visible){clip-path:inset(50%);width:1px;height:1px;overflow:hidden;pointer-events:none}
+:root{--chapter-x:5vw;--chapter-y:4svh}
+.story-head{left:var(--chapter-x);top:var(--chapter-y)}
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:no-preference){::view-transition-group(root){animation-duration:.32s}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:0s}}
+
+.cover-copy h1{font-size:var(--chapter-size)}
